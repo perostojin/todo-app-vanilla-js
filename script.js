@@ -11,17 +11,20 @@ const updateCounter = () => {
   counter.textContent = `Antal uppgifter kvar: ${notCompleted}`;
 };
 
-const todoLista = JSON.parse(localStorage.getItem('todos') || '[]');
+let todoLista = JSON.parse(localStorage.getItem('todos') || '[]');
 console.log(todoLista);
-todoLista.forEach((todo) => console.log(todo.text));
 
 const renderTodo = (todoData) => {
   const todoItem = document.createElement('li');
   const todo = document.createElement('span');
   todo.textContent = todoData.text;
+  if (todoData.completed) {
+    todo.classList.add('completed');
+  }
   const removeButton = document.createElement('button');
   removeButton.textContent = 'Ta bort';
   removeButton.className = 'remove-button';
+  updateCounter();
 
   const completeButton = document.createElement('button');
   completeButton.textContent = 'Klar';
@@ -29,11 +32,15 @@ const renderTodo = (todoData) => {
 
   completeButton.addEventListener('click', () => {
     todo.classList.toggle('completed');
+    todoData.completed = !todoData.completed;
     updateCounter();
+    localStorage.setItem('todos', JSON.stringify(todoLista));
   });
 
   removeButton.addEventListener('click', () => {
     todos.removeChild(todoItem);
+    todoLista = todoLista.filter((todo) => todo.id !== todoData.id);
+    localStorage.setItem('todos', JSON.stringify(todoLista));
     updateCounter();
   });
   todoItem.appendChild(completeButton);
@@ -41,6 +48,9 @@ const renderTodo = (todoData) => {
   todoItem.appendChild(removeButton);
   todos.appendChild(todoItem);
 };
+
+todoLista.forEach((todo) => renderTodo(todo));
+updateCounter();
 
 addButton.addEventListener('click', () => {
   const todoText = input.value.trim();
@@ -51,9 +61,9 @@ addButton.addEventListener('click', () => {
     completed: false,
   };
   todoLista.push(newTodo);
+  renderTodo(newTodo);
   localStorage.setItem('todos', JSON.stringify(todoLista));
 
-  
   updateCounter();
   input.value = '';
 });
