@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+    <title>Min Todo-app</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Min Todo app</h1>
+      <div class="input-container">
+          <input
+          id="input"
+          type="text"
+          placeholder="Skriv din att-göra här"
+          />
+          <label for="input">Ny uppgift</label>
+          <button id="add-button">Lägg till</button>
+        </div>
+        <h2>Att-göra lista</h2>
+      <ul id="todos">
+        <!-- test objekt -->
+        <!-- <li><button class="complete-button">Klar</button> Köpa mjölk<button class="remove-button">Ta bort</button></li> -->
+      </ul>
+      <div id="todo-counter"></div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
